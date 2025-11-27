@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Torneio Fundamental - Tarde</title>
+    <title>Torneio Fundamental - Tarde (Placares Travados)</title>
     
     <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
@@ -27,7 +27,6 @@
         const { useState, useEffect } = React;
 
         // --- ÍCONES ---
-        const IconMoon = () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-indigo-400"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>;
         const IconTrophy = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-yellow-500"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>;
         const IconCheck = () => <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>;
         const IconShuffle = () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l14.2-18"/><path d="M2 6h1.4c1.3 0 2.5.6 3.3 1.7l14.2 18"/><path d="M16.3 5.4l5.6 5.3"/></svg>;
@@ -37,39 +36,67 @@
         const IconPlus = () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>;
         const IconTrash = () => <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>;
 
-        // --- DADOS INICIAIS (APENAS FUNDAMENTAL TARDE) ---
+        // --- DADOS INICIAIS (ORDENADOS PARA GARANTIR OS CONFRONTOS DO PRINT) ---
         const INITIAL_TEAMS = {
             'M': [
-                { id: 'efm1', name: '[6º B] GABRIEL DE OLIVEIRA BETTAZZA & MAYCON DAVID ALVES MORAIS DOS SANTOS' },
-                { id: 'efm2', name: '[7º B] JOSE ANTONIO MOREIRA SOUZA & RYAN DIAS CLARO DA COSTA' },
-                { id: 'efm3', name: '[6º A] EDUARDO DA SILVA BIFI & SARAH MANUELLA COELHO MACHADO' },
-                { id: 'efm5', name: '[9º D] MIKAEL GONCALVES PEREIRA DA SILVA & LORENZO LOPEZ CANDIDO DA SILVA' },
-                { id: 'efm6', name: '[6º D] ARTHUR DIAS DO NASCIMENTO & VICTOR OTAVIO NASCIMENTO RIBEIRO' },
+                // Jogo 1 Print (Ordem 0 e 1)
                 { id: 'efm8', name: '[6º C] ANTHONY GABRIEL LOPEZ PEREIRA & JOAO MIGUEL DOS SANTOS DOMINGUES' },
-                { id: 'efm9', name: '[6º C] NICOLAS RAMON SUTIL VARGAS & NICOLLAS LORENZO GOMES DOS SANTOS' }
+                { id: 'efm1', name: '[6º B] GABRIEL DE OLIVEIRA BETTAZZA & MAYCON DAVID ALVES MORAIS DOS SANTOS' },
+                
+                // Jogo 2 Print (Ordem 2 e 3)
+                { id: 'efm2', name: '[7º B] JOSE ANTONIO MOREIRA SOUZA & RYAN DIAS CLARO DA COSTA' },
+                { id: 'efm9', name: '[6º C] NICOLAS RAMON SUTIL VARGAS & NICOLLAS LORENZO GOMES DOS SANTOS' },
+                
+                // Jogo 3 Print (Ordem 4 e 5)
+                { id: 'efm6', name: '[6º D] ARTHUR DIAS DO NASCIMENTO & VICTOR OTAVIO NASCIMENTO RIBEIRO' },
+                { id: 'efm3', name: '[6º A] EDUARDO DA SILVA BIFI & SARAH MANUELLA COELHO MACHADO' },
+                
+                // Antigo Bye (agora joga com a nova dupla)
+                { id: 'efm5', name: '[9º D] MIKAEL GONCALVES PEREIRA DA SILVA & LORENZO LOPEZ CANDIDO DA SILVA' },
+                
+                // NOVAS DUPLAS ADICIONADAS
+                { id: 'new_m1', name: 'Kauan Vinicius e João Lucas 7ºC' },
+                { id: 'new_m2', name: 'Artur Dias e Nicolas 6ºA' }
             ],
             'F': [
-                { id: 'eff1', name: '[6º B] IZADORA FRITZ DOS REIS & ISADORA CENTURIAO BRUM' },
-                { id: 'eff2', name: '[6º B] NICOLE STANISLAWSKI BRITO & LUANA SOARES TEIXEIRA' },
-                { id: 'eff3', name: '[7º B] EMANUELY CRISTINA NUNES & ANA LIVIA RANGEL DE SOUZA' },
-                { id: 'eff4', name: '[7º B] GABRIELE DE SOUZA CLARO DA COSTA & NICOLLY GERULINA LIMA FRANZONI PERPETUO' },
-                { id: 'eff5', name: '[7º B] RAFAELA ITO MARCANZONI & DANIELLY ANSELMO RODRIGUES' },
+                // Jogo 1 Print (Ordem 0 e 1)
                 { id: 'eff6', name: '[6º A] SARAH PLACIDO FERREIRA & HELOIZA GABRIELLY ZUTTION FERREIRA' },
+                { id: 'eff5', name: '[7º B] RAFAELA ITO MARCANZONI & DANIELLY ANSELMO RODRIGUES' },
+
+                // Jogo 2 Print (Ordem 2 e 3)
+                { id: 'eff3', name: '[7º B] EMANUELY CRISTINA NUNES & ANA LIVIA RANGEL DE SOUZA' },
+                { id: 'eff2', name: '[6º B] NICOLE STANISLAWSKI BRITO & LUANA SOARES TEIXEIRA' },
+
+                // Jogo 3 Print (Ordem 4 e 5)
+                { id: 'eff9', name: '[9º C] EVELLYN CHRISTINI PERETTO MOISES & REBECA VITORIA DE AZEVEDO ALONSO' },
+                { id: 'eff1', name: '[6º B] IZADORA FRITZ DOS REIS & ISADORA CENTURIAO BRUM' },
+
+                // Restante das duplas originais
+                { id: 'eff4', name: '[7º B] GABRIELE DE SOUZA CLARO DA COSTA & NICOLLY GERULINA LIMA FRANZONI PERPETUO' },
                 { id: 'eff7', name: '[7º B] LAURA MAYSA MAXIMO DA SILVA & FERNANDA CAROLINA ALVAREZ GONZALEZ' },
                 { id: 'eff8', name: '[6º C] AGHATA FERNANDA DA SILVA & LYVIA DA SILVA OLIVEIRA' },
-                { id: 'eff9', name: '[9º C] EVELLYN CHRISTINI PERETTO MOISES & REBECA VITORIA DE AZEVEDO ALONSO' },
                 { id: 'eff10', name: '[6º A] VALENTINA MELLO & RAFAELA BEATRIZ BARAGATE PULEZA' },
-                { id: 'eff11', name: '[6º C] HELOISA VITORIA MESSIAS RIBEIRO & ISADORA GABRIELA DE OLIVEIRA DIAS' }
+                { id: 'eff11', name: '[6º C] HELOISA VITORIA MESSIAS RIBEIRO & ISADORA GABRIELA DE OLIVEIRA DIAS' },
+                
+                // NOVA DUPLA FEMININA
+                { id: 'new_f1', name: 'Rafaela Vitória e Ticiane Gabriele 6º A' }
             ]
         };
 
+        // Função de embaralhar desativada por padrão para manter a ordem dos prints,
+        // mas mantida no código caso queira usar futuramente.
         const shuffleArray = (array) => {
+            // RETORNANDO O ARRAY ORIGINAL PARA MANTER A ORDEM FIXA DOS PRINTS E NOVOS TIMES
+            return [...array]; 
+            
+            /* Lógica original de shuffle comentada:
             const newArray = [...array];
             for (let i = newArray.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
             }
             return newArray;
+            */
         };
 
         const MatchCard = ({ match, onUpdateScore, onFinishMatch, matchIndex, roundName }) => {
@@ -193,20 +220,20 @@
 
             // Carregar dados
             useEffect(() => {
-                const savedBrackets = localStorage.getItem('torneio_brackets_ef_tarde');
-                const savedTeams = localStorage.getItem('torneio_teams_ef_tarde');
-                const savedStatus = localStorage.getItem('torneio_started_ef_tarde');
+                const savedBrackets = localStorage.getItem('torneio_brackets_ef_tarde_v2');
+                const savedTeams = localStorage.getItem('torneio_teams_ef_tarde_v2');
+                const savedStatus = localStorage.getItem('torneio_started_ef_tarde_v2');
                 
                 if (savedTeams) setRegisteredTeams(JSON.parse(savedTeams));
                 if (savedBrackets) setBrackets(JSON.parse(savedBrackets));
                 if (savedStatus) setHasStarted(JSON.parse(savedStatus));
             }, []);
 
-            // Salvar dados
+            // Salvar dados (Mudei a chave para _v2 para não conflitar com a anterior)
             useEffect(() => {
-                localStorage.setItem('torneio_brackets_ef_tarde', JSON.stringify(brackets));
-                localStorage.setItem('torneio_teams_ef_tarde', JSON.stringify(registeredTeams));
-                localStorage.setItem('torneio_started_ef_tarde', JSON.stringify(hasStarted));
+                localStorage.setItem('torneio_brackets_ef_tarde_v2', JSON.stringify(brackets));
+                localStorage.setItem('torneio_teams_ef_tarde_v2', JSON.stringify(registeredTeams));
+                localStorage.setItem('torneio_started_ef_tarde_v2', JSON.stringify(hasStarted));
             }, [brackets, registeredTeams, hasStarted]);
 
             const generateDynamicBracket = (teams, prefix) => {
@@ -302,23 +329,74 @@
                 }));
             };
 
+            // --- FUNÇÃO PARA TRAVAR PLACARES DO PRINT ---
+            const lockSpecificScores = (generatedBrackets) => {
+                // Copia profunda para editar
+                const updatedBrackets = JSON.parse(JSON.stringify(generatedBrackets));
+
+                // TRAVAS MASCULINAS (Baseadas no Print 1)
+                const maleMatches = updatedBrackets['M'];
+                if (maleMatches) {
+                    maleMatches.forEach(m => {
+                        // Jogo 1: Anthony vs Gabriel
+                        if (m.teamA?.id === 'efm8' && m.teamB?.id === 'efm1') {
+                            m.scores = [{a: '16', b: '18'}, {a: '4', b: '15'}, {a: '', b: ''}];
+                            m.winner = 'efm1';
+                        }
+                        // Jogo 2: Jose Antonio vs Nicolas
+                        if (m.teamA?.id === 'efm2' && m.teamB?.id === 'efm9') {
+                            m.scores = [{a: '15', b: '12'}, {a: '26', b: '24'}, {a: '', b: ''}]; // Placares do print
+                            m.winner = 'efm2';
+                        }
+                        // Jogo 3: Arthur vs Eduardo (Sem placar no print, manter aberto)
+                        if (m.teamA?.id === 'efm6' && m.teamB?.id === 'efm3') {
+                            // Está em branco no print
+                        }
+                    });
+                }
+
+                // TRAVAS FEMININAS (Baseadas no Print 2)
+                const femaleMatches = updatedBrackets['F'];
+                if (femaleMatches) {
+                    femaleMatches.forEach(m => {
+                        // Jogo 1: Sarah vs Rafaela (Rafaela ganhou 2x1)
+                        if (m.teamA?.id === 'eff6' && m.teamB?.id === 'eff5') {
+                            // Placar Print: 15-12, 10-15, 10-15
+                            m.scores = [{a: '15', b: '12'}, {a: '10', b: '15'}, {a: '10', b: '15'}];
+                            m.winner = 'eff5';
+                        }
+                        // Jogo 2: Emanuely vs Nicole
+                        if (m.teamA?.id === 'eff3' && m.teamB?.id === 'eff2') {
+                            m.scores = [{a: '15', b: '6'}, {a: '15', b: '8'}, {a: '', b: ''}];
+                            m.winner = 'eff3';
+                        }
+                        // Jogo 3: Evellyn vs Izadora (Sem placar no print)
+                    });
+                }
+
+                return updatedBrackets;
+            };
+
             const handleStartTournament = () => {
                 if (registeredTeams.M.length < 2 && registeredTeams.F.length < 2) {
                     return alert("É preciso ter pelo menos 2 times em alguma categoria para iniciar.");
                 }
                 
-                const newBrackets = {};
-                // Sorteia Masculino
+                let newBrackets = {};
+                // Gera Masculino (SEM EMBARALHAR, para respeitar a ordem do print)
                 newBrackets['M'] = generateDynamicBracket(shuffleArray(registeredTeams.M), 'M');
-                // Sorteia Feminino
+                // Gera Feminino (SEM EMBARALHAR)
                 newBrackets['F'] = generateDynamicBracket(shuffleArray(registeredTeams.F), 'F');
                 
+                // APLICA AS TRAVAS DOS PLACARES
+                newBrackets = lockSpecificScores(newBrackets);
+
                 setBrackets(newBrackets);
                 setHasStarted(true);
             };
 
             const handleReset = () => {
-                if(window.confirm("Reiniciar apagará todos os placares e permitirá editar as duplas. Confirmar?")) {
+                if(window.confirm("ATENÇÃO: Isso apagará tudo e reiniciará o torneio. Deseja continuar?")) {
                     setHasStarted(false);
                     setBrackets({});
                 }
@@ -525,7 +603,7 @@
                                             onClick={handleStartTournament}
                                             className="px-8 py-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl shadow-lg shadow-green-200 transform hover:scale-105 transition-all flex items-center gap-3"
                                         >
-                                            <IconShuffle /> REALIZAR SORTEIO DAS DISPUTAS
+                                            <IconShuffle /> INICIAR TORNEIO (COM PLACARES SALVOS)
                                         </button>
                                     </div>
                                 </div>
